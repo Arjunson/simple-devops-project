@@ -32,16 +32,16 @@ jobs:
         run: echo "value=$(date +'%Y-%m-%d-%H%M%S')" >> $GITHUB_OUTPUT
         # VERSION=2025-12-11-143025
         # Image name: 
-        # mdmudsfikurrahamn/hello-world:2025-12-11-090512
+        # mdmudsfikurrahamn/simple-devops-project:2025-12-11-090512
 
       - name: Build and push Docker image
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hello-world:${{ steps.tag.outputs.value }} .
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/hello-world:${{ steps.tag.outputs.value }}
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/simple-devops-project:${{ steps.tag.outputs.value }} .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/simple-devops-project:${{ steps.tag.outputs.value }}
 
       - name: Update deployment.yaml and commit
         run: |
-          sed -i "s|image: .*|image: ${{ secrets.DOCKERHUB_USERNAME }}/hello-world:${{ steps.tag.outputs.value }}|" deployment.yaml
+          sed -i "s|image: .*|image: ${{ secrets.DOCKERHUB_USERNAME }}/simple-devops-project:${{ steps.tag.outputs.value }}|" deployment.yaml
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git add deployment.yaml
